@@ -1,0 +1,74 @@
+{
+  "name": "shoulders-of-giants",
+  "version": "0.3.0",
+  "description": "站在巨人的肩膀上 (Shoulders of Giants) — check whether someone already built your idea before you build it. Ships as a Claude Code / Codex skill, an MCP server (shoulders-of-giants) and a DeepSeek Harness plugin.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "python/giants",
+    "skill",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md",
+    "README_zh.md"
+  ],
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "selftest": "node scripts/selftest.mjs",
+    "check": "node scripts/check-manifest.mjs",
+    "test": "python -m unittest discover -s tests -t . -v",
+    "build:skill": "node scripts/build-skill.mjs",
+    "install:agents": "node scripts/install-agents.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "shoulders-of-giants",
+    "deepseek-harness",
+    "prior-art",
+    "competitive-research",
+    "market-research",
+    "idea-validation",
+    "github-search",
+    "hacker-news",
+    "reddit",
+    "bilibili",
+    "product-hunt",
+    "skill",
+    "mcp",
+    "mcp-server",
+    "claude-code",
+    "claude-code-skill",
+    "codex",
+    "codex-skill",
+    "agent-skills"
+  ],
+  "author": "junliu3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/junliu3/shoulders-of-giants.git"
+  },
+  "homepage": "https://github.com/junliu3/shoulders-of-giants#readme",
+  "bugs": {
+    "url": "https://github.com/junliu3/shoulders-of-giants/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dshTarget": "0.2.1-rc.5",
+  "private": true
+}
