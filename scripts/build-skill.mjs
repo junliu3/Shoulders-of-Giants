@@ -11,7 +11,7 @@
  *       └── giants/              bundled engine (same code as python/giants, stdlib only)
  *
  * Drop the folder into ~/.claude/skills/ or ~/.agents/skills/ — it needs nothing
- * from this repository afterwards (only Python 3.9+).
+ * from this repository afterwards (only Python 3.10+).
  */
 import fs from 'node:fs';
 import path from 'node:path';

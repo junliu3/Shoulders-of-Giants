@@ -23,7 +23,7 @@
 - **单源失败只是数据，不是报错** —— 某个站点超时或 403 会以 `partial` / `error` 出现在 `source_status` 里，其它源照常返回。报告必须写明「哪些平台没覆盖到」，而不是假装没人做过。
 - **给模型的是方法论，不只是搜索** —— `giants_playbook` 提供 6 步工作流、六类查询词法（字面 / 品类 / 吐槽 / 机制 / 模板套件 / 平台黑话）、各平台 `site:` 配方和报告模板。附带的 `skill/` 目录是同一套方法打包成的独立技能。
 - **诚实的五档判定** —— 每份报告以五选一收尾：① 直接用 ② 套壳/小改 ③ 组合积木 ④ 差异化自研 ⑤ 劝退/换角度。「界面更好看」这类伪差异会被拒绝。
-- **零运行时依赖** —— 插件层只用 Node 20+ 内置模块，引擎只用 Python 3.9+ 标准库。不需要 venv、不需要 `pip install`、不需要 ffmpeg。
+- **零运行时依赖** —— 插件层只用 Node 20+ 内置模块，引擎只用 Python 3.10+ 标准库。不需要 venv、不需要 `pip install`、不需要 ffmpeg。
 - **报告可回看** —— 每次检索的原始证据、每份保存的报告都按编号落在 DSH 数据目录下。
 - **无界面、无遥测** —— 配置写在 `cordis.patch.yml`；除了你发起的查询，不向任何地方发送数据。
 
@@ -91,7 +91,7 @@ node scripts/install-agents.mjs
 | Claude Code MCP 服务器 | `claude mcp add --scope user shoulders-of-giants -- python <skill>/scripts/mcp_server.py` |
 | Codex MCP 服务器 | `codex mcp add shoulders-of-giants -- python <skill>/scripts/mcp_server.py`（写入 `~/.codex/config.toml` 的 `[mcp_servers.shoulders-of-giants]`） |
 
-参数：`--claude`、`--codex`、`--skills-only`、`--python <exe>`、`--dry-run`。技能目录由 `skill/` + `python/giants/` 组装进 `dist/shoulders-of-giants/`，装完不再依赖本仓库，只需要 Python 3.9+。
+参数：`--claude`、`--codex`、`--skills-only`、`--python <exe>`、`--dry-run`。技能目录由 `skill/` + `python/giants/` 组装进 `dist/shoulders-of-giants/`，装完不再依赖本仓库，只需要 Python 3.10+。
 
 然后重启 agent：
 
@@ -250,7 +250,7 @@ stdout 只走 JSON-RPC；就绪日志和报错都写到 stderr。
 | 现象 | 处理 |
 |---|---|
 | 工具一直不出现 | `shoulders-of-giants` 在 `dsh.profile.bundles` 里吗？改完要重启 DSH |
-| `PYTHON_MISSING` | 安装 Python 3.9+ 并加入 `PATH`，或把 `pythonPath` 设为 `python.exe` 完整路径 |
+| `PYTHON_MISSING` | 安装 Python 3.10+ 并加入 `PATH`，或把 `pythonPath` 设为 `python.exe` 完整路径 |
 | `ENGINE_TIMEOUT` | 减少查询词，或用 `sources: ["github","hn","reddit"]` 缩小范围；最慢的通常是 Reddit |
 | 某一行是 `error` / `partial` | 受限网络下正常。模型应用 `site:` 搜索补查该平台，报告要在覆盖表里列出 |
 | GitHub `403` / 限流 | 未登录搜索接口限 10 次/分钟；一分钟内别连跑两次，或设 `githubToken` |
@@ -289,7 +289,7 @@ cp -r dist/shoulders-of-giants ~/.claude/skills/shoulders-of-giants   # 或项�
 cp -r dist/shoulders-of-giants ~/.agents/skills/shoulders-of-giants   # Codex，或项目内 .agents/skills/
 ```
 
-装好的目录只需要 Python 3.9+，两个启动器都会自己找到内置的 `scripts/giants/` 包。
+装好的目录只需要 Python 3.10+，两个启动器都会自己找到内置的 `scripts/giants/` 包。
 
 ## 参与贡献
 

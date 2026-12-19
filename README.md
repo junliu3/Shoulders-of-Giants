@@ -23,7 +23,7 @@ Tell the model what you want to make. `shoulders-of-giants` searches GitHub, Hac
 - **Failure is data, not an error** — a timeout or 403 on one site shows up as `partial` / `error` in `source_status`; the other sources still return. The report must say which platforms were not covered instead of pretending nobody built it.
 - **Model-usable method, not just search** — `giants_playbook` serves the 6-step workflow, six query families (literal / category / complaint / mechanism / template / platform slang), per-platform `site:` recipes and the report template. The bundled `skill/` folder is the same method as a standalone skill.
 - **Honest verdicts** — every report ends with one of five calls: ① use it ② fork / reskin ③ combine building blocks ④ differentiated build ⑤ stay out / change angle. "Make the UI prettier" is rejected as a fake differentiator.
-- **Zero runtime dependencies** — Node 20+ built-ins on the plugin side, Python 3.9+ standard library in the engine. No venv, no `pip install`, no ffmpeg.
+- **Zero runtime dependencies** — Node 20+ built-ins on the plugin side, Python 3.10+ standard library in the engine. No venv, no `pip install`, no ffmpeg.
 - **Reports you can revisit** — every search run and every saved report lands in a per-item folder under the DSH data directory, with a strict id scheme.
 - **No UI, no telemetry** — config lives in `cordis.patch.yml`; nothing is sent anywhere except the queries you asked for.
 
@@ -91,7 +91,7 @@ node scripts/install-agents.mjs
 | Claude Code MCP server | `claude mcp add --scope user shoulders-of-giants -- python <skill>/scripts/mcp_server.py` |
 | Codex MCP server | `codex mcp add shoulders-of-giants -- python <skill>/scripts/mcp_server.py` (writes `[mcp_servers.shoulders-of-giants]` in `~/.codex/config.toml`) |
 
-Flags: `--claude`, `--codex`, `--skills-only`, `--python <exe>`, `--dry-run`. The skill folder is assembled from `skill/` + `python/giants/` into `dist/shoulders-of-giants/` and needs nothing from this repo afterwards — only Python 3.9+.
+Flags: `--claude`, `--codex`, `--skills-only`, `--python <exe>`, `--dry-run`. The skill folder is assembled from `skill/` + `python/giants/` into `dist/shoulders-of-giants/` and needs nothing from this repo afterwards — only Python 3.10+.
 
 Then restart the agent:
 
@@ -250,7 +250,7 @@ Platforms that cannot be searched directly (登录墙 / 无公开搜索) are doc
 | Symptom | Fix |
 |---|---|
 | Tools never appear | Is `shoulders-of-giants` in `dsh.profile.bundles`? Restart DSH after editing |
-| `PYTHON_MISSING` | Install Python 3.9+ on `PATH`, or set `pythonPath` to `python.exe` |
+| `PYTHON_MISSING` | Install Python 3.10+ on `PATH`, or set `pythonPath` to `python.exe` |
 | `ENGINE_TIMEOUT` | Fewer queries, or `sources: ["github","hn","reddit"]` to shrink the bundle; the slowest source is usually Reddit |
 | A row says `error` or `partial` | Normal on restricted networks. The model should cover that platform via `site:` search; the report must list it under coverage |
 | GitHub `403` / rate limited | Unauthenticated search API allows 10 requests/min; don't run twice within a minute, or set `githubToken` |
@@ -289,7 +289,7 @@ cp -r dist/shoulders-of-giants ~/.claude/skills/shoulders-of-giants   # or .clau
 cp -r dist/shoulders-of-giants ~/.agents/skills/shoulders-of-giants   # Codex, or .agents/skills/ inside a project
 ```
 
-The installed folder needs only Python 3.9+; both launchers find the bundled `scripts/giants/` package on their own.
+The installed folder needs only Python 3.10+; both launchers find the bundled `scripts/giants/` package on their own.
 
 ## Contributing
 

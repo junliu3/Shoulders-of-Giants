@@ -8,7 +8,7 @@ import tempfile
 from . import giants_search as gs
 from .report import resolve_data_dir
 
-MIN_PY = (3, 9)
+MIN_PY = (3, 10)
 
 PROBES = [
     ("network: GitHub API", "https://api.github.com/rate_limit"),
@@ -42,7 +42,7 @@ def run_doctor(probe=False, data_dir=None, timeout=6):
             "python",
             (v.major, v.minor) >= MIN_PY,
             f"{v.major}.{v.minor}.{v.micro}",
-            "Install Python 3.9+ and set pythonPath in cordis.patch.yml",
+            "Install Python 3.10+ and set pythonPath in cordis.patch.yml",
         )
     )
     try:
