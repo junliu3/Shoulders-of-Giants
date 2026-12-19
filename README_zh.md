@@ -31,7 +31,7 @@
 
 - **DSH** 0.2.1-rc.2 或更新（在 0.2.1-rc.5 上测试）
 - **Node.js** 20+
-- **Python** 3.9+（已在 3.13 测试）在 `PATH` 里，或在配置里指定 `pythonPath`
+- **Python** 3.10+（本机 3.13；CI 覆盖 3.10 与 3.13）在 `PATH` 里，或在配置里指定 `pythonPath`
 - **能访问这些公开接口的网络**（GitHub API、HN Algolia、pullpush.io、Bilibili、Hugging Face、npm、Hackaday、sov2ex）。部分网络会重置 Reddit / B 站，`npm run doctor` 会告诉你。
 
 ## 安装

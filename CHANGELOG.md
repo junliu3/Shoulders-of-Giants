@@ -15,6 +15,7 @@ Standalone repository `junliu3/Shoulders-of-Giants` (the earlier `dsh-giants` re
 ### Fixed
 
 - `.github/workflows/ci.yml`: quoted the step name `Plugin self-test (offline: doctor, playbook, report library)`. The unquoted `: ` made the file invalid YAML, so GitHub created a run that failed in 0s with “No jobs were run” / “Invalid workflow file: .github/workflows/ci.yml#L51”.
+- CI matrix now runs Python 3.10 and 3.13 instead of 3.9/3.12 — `actions/setup-python` no longer provides 3.9 on current `ubuntu-latest` (Ubuntu 26.04). Engine check (doctor) and docs updated to Python 3.10+.
 
 ## [0.2.0] — 2026-12-19
 

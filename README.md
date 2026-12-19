@@ -31,7 +31,7 @@ Tell the model what you want to make. `shoulders-of-giants` searches GitHub, Hac
 
 - **DSH** 0.2.1-rc.2 or newer (tested on 0.2.1-rc.5)
 - **Node.js** 20+
-- **Python** 3.9+ on `PATH` (3.13 tested), or set `pythonPath` in config
+- **Python** 3.10+ on `PATH` (3.13 tested; CI runs 3.10 and 3.13), or set `pythonPath` in config
 - **Network access** to the public endpoints (GitHub API, HN Algolia, pullpush.io, Bilibili, Hugging Face, npm, Hackaday, sov2ex). Some networks reset Reddit/Bilibili; `npm run doctor` tells you.
 
 ## Installation
